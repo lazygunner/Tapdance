@@ -328,6 +328,19 @@ type StudioSidebarProps = {
   onOpenApiConfig: () => void;
 };
 
+const FRAMEPRICE_WEBSITE_URL = 'https://model-prices.darkstring.com';
+
+async function openExternalUrl(url: string) {
+  if (typeof window === 'undefined') {
+    return;
+  }
+  if (window.electronAPI?.isElectron) {
+    await window.electronAPI.openExternal(url);
+    return;
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+
 export function StudioSidebar({
   view,
   projectCount,
@@ -340,15 +353,11 @@ export function StudioSidebar({
   onOpenApiConfig,
 }: StudioSidebarProps) {
   const handleOpenTutorial = async () => {
-    const tutorialUrl = 'https://tapdance.cc/docs';
-    if (typeof window === 'undefined') {
-      return;
-    }
-    if (window.electronAPI?.isElectron) {
-      await window.electronAPI.openExternal(tutorialUrl);
-      return;
-    }
-    window.open(tutorialUrl, '_blank', 'noopener,noreferrer');
+    await openExternalUrl('https://tapdance.cc/docs');
+  };
+
+  const handleOpenFramePrice = async () => {
+    await openExternalUrl(FRAMEPRICE_WEBSITE_URL);
   };
 
   const activePrimaryView: 'home' | 'imageCreation' | 'assetLibrary' | 'portraitLibrary' | 'cliQueue' =
@@ -518,6 +527,19 @@ export function StudioSidebar({
               ) : null}
             </span>
             <Settings2 className="h-4 w-4 text-[var(--studio-dim)]" />
+          </button>
+
+          <button
+            type="button"
+            onClick={handleOpenFramePrice}
+            className="studio-button studio-button-secondary w-full justify-between"
+            title="前往帧算 FramePrice 对比主流视频模型价格与实拍效果"
+          >
+            <span className="flex items-center gap-2">
+              <img src="./assets/frameprice_logo.svg" alt="" className="h-4 w-4 rounded-[4px]" />
+              帧算 · 模型比价
+            </span>
+            <ArrowUpRight className="h-4 w-4 text-[var(--studio-dim)]" />
           </button>
 
           <button type="button" onClick={handleOpenTutorial} className="studio-button studio-button-secondary w-full justify-between">
@@ -1032,6 +1054,32 @@ export function HomeWorkspace({
                 </button>
               );
             })}
+
+            <button
+              type="button"
+              onClick={() => void openExternalUrl(FRAMEPRICE_WEBSITE_URL)}
+              className="group relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.1),rgba(255,255,255,0.02))] p-6 text-left shadow-[0_24px_48px_rgba(2,6,23,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/16"
+            >
+              <div className="absolute right-[-2.35rem] top-4 z-20 w-32 rotate-45 border border-amber-100/40 bg-amber-300 py-1 text-center text-[11px] font-bold text-slate-950 shadow-[0_10px_24px_rgba(2,6,23,0.28)]">
+                比价
+              </div>
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,140,66,0.16),transparent_40%)] opacity-80" />
+              <div className="relative flex items-start justify-between gap-4">
+                <div>
+                  <div className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium studio-accent-chip-amber">
+                    <img src="./assets/frameprice_logo.svg" alt="" className="h-3.5 w-3.5 rounded-[3px]" />
+                    帧算 FramePrice
+                  </div>
+                  <h3 className="mt-5 text-2xl font-semibold text-[var(--studio-text)]">视频模型价格与实拍对比</h3>
+                  <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--studio-muted)]">
+                    实时对比 Seedance、可灵、万相、MiniMax、Veo 等主流视频与生图模型官方单价、三方折扣与同 Prompt 实拍效果。
+                  </p>
+                </div>
+                <div className="mt-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/8 text-white">
+                  <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </div>
+              </div>
+            </button>
           </div>
         </StudioPanel>
       </div>

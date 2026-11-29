@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Industrial Teenage Engineering Signal Orange Chassis -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#FF4D00" />
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="#FF854D" stroke-opacity="0.45" stroke-width="1.5" />
+
+  <!-- Corner Precision Screw Dots -->
+  <circle cx="10.5" cy="10.5" r="1.6" fill="#9E2F00" />
+  <circle cx="53.5" cy="10.5" r="1.6" fill="#9E2F00" />
+  <circle cx="10.5" cy="53.5" r="1.6" fill="#9E2F00" />
+  <circle cx="53.5" cy="53.5" r="1.6" fill="#9E2F00" />
+
+  <!-- Recessed Dark OLED Instrument Screen -->
+  <rect x="11" y="15" width="42" height="34" rx="6" fill="#101413" stroke="#7A2400" stroke-width="1.5" />
+
+  <!-- Video Frame Play/Lens Marker + 3 Price Comparison Telemetry Bars -->
+  <rect x="16" y="31" width="6" height="12" rx="1.5" fill="#42F5A7" />
+  <rect x="25" y="24" width="6" height="19" rx="1.5" fill="#E8F5EE" />
+  <rect x="34" y="20" width="6" height="23" rx="1.5" fill="#FF6A2B" />
+
+  <!-- Precision Status LED + Ruler Tick -->
+  <circle cx="46.5" cy="22.5" r="2.6" fill="#42F5A7" />
+  <line x1="44" y1="30" x2="49" y2="30" stroke="#7C9689" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="44" y1="35" x2="49" y2="35" stroke="#7C9689" stroke-width="1.5" stroke-linecap="round" />
+  <line x1="44" y1="40" x2="49" y2="40" stroke="#7C9689" stroke-width="1.5" stroke-linecap="round" />
+</svg>
